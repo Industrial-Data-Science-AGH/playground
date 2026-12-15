@@ -69,3 +69,51 @@ def evaluate_model(model, X_train, X_test, y_train, y_test) -> dict[str, float]:
         "train_mae": round(train_mae, 2),
         "test_mae": round(test_mae, 2)
     }
+
+def plot_true_prices(y_test, y_pred):
+    plt.figure(figsize=(10,7))
+
+    plt.scatter(
+        y_test,
+        y_pred,
+        alpha=0.7,
+        edgecolor="black",
+        linewidth=0.5,
+        label="Predictions",
+    )
+
+    min_val = min(y_test.min(), y_pred.min())
+    max_val = max(y_test.max(), y_pred.max())
+
+    plt.plot(
+        [min_val, max_val],
+        [min_val, max_val],
+        color="red",
+        linestyle="--",
+        linewidth=2,
+        label="Ideal (y = x)",
+    )
+
+    plt.title("Actual vs Predicted House Prices")
+    plt.xlabel("Actual Price ($)")
+    plt.ylabel("Predicted Price ($)")
+    plt.legend()
+    plt.grid(True, linestyle=":", alpha=0.6)
+
+    plt.show()
+
+
+def plot_results(results: dict[str, dict[str, float]], title: str) -> None:
+    results_df = pd.DataFrame(results).T
+
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+    for ax, metric in zip(axes, ["rmse", "mae"]):
+        results_df[[f"train_{metric}", f"test_{metric}"]].plot.bar(
+            ax=ax, color=["blue", "orange"], width=0.7, edgecolor="white", linewidth=2
+        )
+        ax.set_title(f"{title} - {metric.upper()}")
+        ax.set_ylabel(metric.upper())
+        ax.legend(["Train", "Test"])
+        ax.tick_params(axis="x", rotation=30)
+    plt.tight_layout()
+    plt.show()
