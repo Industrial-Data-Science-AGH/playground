@@ -3,7 +3,12 @@
 Od notebooka do prognozy Ekstraklasy – projekt ML dla pierwszego roku (IDS AGH 2026/27)
 
 Plik `wprowadzenie.pdf` to ogólny schemat tego, jak będzie przebiegać praca
-
+---
+Pamiętaj, aby przed każdym labem zaaktualizować sobie zmiany z maina:
+```shell
+git switch twoj-branch
+git pull origin main 
+```
 ---
 
 | Data | Plan / Zadanie |
